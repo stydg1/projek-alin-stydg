@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuSearch - Intelligent Document Search</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">📚 DocuSearch</div>
+        <div class="nav-label">INTELLIGENT DOCUMENT SEARCH</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">AI-POWERED DOCUMENT RETRIEVAL</span>
+
+            <h1>
+                Find Knowledge in<br>
+                Your Documents.
+            </h1>
+
+            <p>
+                Search information across your PDF documents
+                using TF-IDF and Cosine Similarity.
+            </p>
+
+            <form action="{{ url_for('search') }}"
+                  method="POST"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="Cari topik, konsep, atau kata kunci..."
+                    value="{{ query }}"
+                    required
+                >
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <section class="upload-section">
+            <h2>Upload Documents</h2>
+
+            <p class="subtitle">
+                Tambahkan dokumen PDF ke dalam mesin pencarian.
+            </p>
+
+            <form action="{{ url_for('upload') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="upload-form">
+
+                <input
+                    type="file"
+                    name="files"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    required
+                >
+
+                <button type="submit">Upload PDF</button>
+            </form>
+        </section>
+
+
+        <section class="document-section">
+            <div class="section-header">
+                <div>
+                    <h2>Document Management</h2>
+                    <p class="subtitle">
+                        Kelola dokumen PDF yang tersimpan.
+                    </p>
+                </div>
+
+                <span class="document-count">
+                    {{ documents|length }} Documents
+                </span>
+            </div>
+
+            <div class="document-list">
+                {% for document in documents %}
+                    <div class="managed-document">
+                        <div class="document-info">
+                            <span class="pdf-icon">📄</span>
+
+                            <div class="document-details">
+                                <h3>{{ document.filename }}</h3>
+
+                                <p>
+                                    {{ document.page_count }} halaman
+                                    &bull;
+                                    {{ "%.1f"|format(
+                                        document.file_size / 1024
+                                    ) }} KB
+                                </p>
+
+                                <small>
+                                    ID: {{ document.id }}
+                                    &bull;
+                                    {{ document.uploaded_at | wib }} WIB
+                                </small>
+                            </div>
+                        </div>
+
+                        <form
+                            action="{{ url_for(
+                                'delete',
+                                document_id=document.id
+                            ) }}"
+                            method="POST"
+                            onsubmit="return confirm(
+                                'Yakin ingin menghapus dokumen ini?'
+                            )"
+                        >
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <p class="empty-state">
+                        Belum ada dokumen tersimpan.
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+
+
+        {% if results is not none %}
+            <section class="results-section">
+                <h2>Search Results</h2>
+
+                <p class="subtitle">
+                    Hasil pencarian untuk:
+                    <strong>{{ query }}</strong>
+                </p>
+
+                {% if results %}
+                    {% for result in results %}
+                        <div class="result-card">
+                            <div class="result-info">
+                                <span class="pdf-icon">📄</span>
+
+                                <div>
+                                    <h3>{{ result.filename }}</h3>
+
+                                    <p>
+                                        Halaman {{ result.page_number }}
+                                        &bull;
+                                        Similarity score
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="score">
+                                {{ "%.2f"|format(
+                                    result.score * 100
+                                ) }}%
+                            </div>
+
+                            <p class="result-snippet">
+                                {{ result.snippet }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="no-result">
+                        Tidak ditemukan halaman yang cocok
+                        dengan kata kunci tersebut.
+                    </p>
+                {% endif %}
+            </section>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        Intelligent Document Search Engine<br>
+        Linear Algebra Final Project
+    </footer>
+
+</body>
+</html>

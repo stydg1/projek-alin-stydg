@@ -1,0 +1,614 @@
+/* ======================================
+   1. GLOBAL STYLE
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+
+/* ======================================
+   2. NAVBAR
+====================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 8%;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.nav-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #64748b;
+}
+
+
+/* ======================================
+   3. MAIN CONTAINER
+====================================== */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+
+/* ======================================
+   4. HERO SECTION
+====================================== */
+
+.hero {
+    background: #172554;
+
+    color: white;
+
+    padding: 55px 40px;
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.tag {
+    display: inline-block;
+
+    background: #1e40af;
+
+    color: #bfdbfe;
+
+    padding: 7px 15px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+
+    margin: 25px 0 15px;
+}
+
+.hero p {
+    color: #cbd5e1;
+
+    margin-bottom: 30px;
+}
+
+
+/* ======================================
+   5. SEARCH FORM
+====================================== */
+
+.search-form {
+    display: flex;
+
+    background: white;
+
+    padding: 7px;
+
+    border-radius: 10px;
+
+    max-width: 700px;
+
+    margin: auto;
+}
+
+.search-form input {
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    padding: 15px;
+
+    font-size: 14px;
+}
+
+.search-form button {
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #1d4ed8;
+}
+
+
+/* ======================================
+   6. SECTION GENERAL
+====================================== */
+
+.upload-section,
+.document-section,
+.results-section {
+
+    background: white;
+
+    padding: 25px;
+
+    margin-top: 25px;
+
+    border-radius: 12px;
+
+    border: 1px solid #e2e8f0;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading p,
+.subtitle {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* ======================================
+   7. UPLOAD FORM
+====================================== */
+
+.upload-form {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    align-items: center;
+}
+
+.upload-form input {
+    flex: 1;
+
+    min-width: 200px;
+}
+
+.upload-form button {
+    background: #0f766e;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+.upload-form button:hover {
+    background: #115e59;
+}
+
+
+/* ======================================
+   8. DOCUMENT LIST
+====================================== */
+
+.document-list {
+    margin-top: 15px;
+}
+
+.document-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 14px;
+}
+
+
+/* ======================================
+   9. SEARCH RESULTS
+====================================== */
+
+.results-section h2 {
+    margin-bottom: 5px;
+}
+
+.result-card {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px;
+
+    margin-top: 15px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+.result-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.pdf-icon {
+    font-size: 28px;
+}
+
+.result-info h3 {
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.result-info p {
+    font-size: 12px;
+
+    color: #64748b;
+}
+
+.score {
+    font-weight: bold;
+
+    color: #2563eb;
+
+    font-size: 17px;
+}
+
+.no-result {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    border-radius: 8px;
+}
+
+
+/* ======================================
+   10. FLASH MESSAGE
+====================================== */
+
+.messages {
+    background: #dcfce7;
+
+    color: #166534;
+
+    padding: 12px 18px;
+
+    margin-top: 20px;
+
+    border-radius: 8px;
+}
+
+
+/* ======================================
+   11. FOOTER
+====================================== */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    font-size: 12px;
+
+    color: #64748b;
+}
+
+
+/* ======================================
+   12. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .result-card {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .score {
+        font-size: 14px;
+    }
+}
+
+
+/* ======================================
+   DOCUMENT MANAGEMENT
+====================================== */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.document-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.managed-document {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.document-info {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.document-details {
+    min-width: 0;
+}
+
+.document-details h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.document-details p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.document-details small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+
+    border: none;
+
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .managed-document {
+        align-items: flex-start;
+    }
+
+    .document-info {
+        flex: 1;
+    }
+
+    .delete-button {
+        padding: 8px 10px;
+    }
+
+}
+
+
+/* ==========================================
+   OPTIMASI SEARCH RESULTS
+========================================== */
+
+/* Layout utama kartu hasil pencarian */
+.result-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 100px minmax(0, 2fr);
+    align-items: center;
+    gap: 20px;
+
+    padding: 24px;
+    margin-bottom: 16px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Informasi dokumen */
+.result-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+/* Bagian nama dan informasi dokumen */
+.result-info > div {
+    min-width: 0;
+}
+
+.result-info h3 {
+    margin: 0 0 8px;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.result-info p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* Ikon PDF */
+.result-info .pdf-icon {
+    flex-shrink: 0;
+}
+
+/* Similarity score */
+.result-card .score {
+    text-align: center;
+    white-space: nowrap;
+
+    font-size: 17px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* Cuplikan teks */
+.result-snippet {
+    margin: 0;
+
+    min-width: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+    color: #334155;
+
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan tablet dan layar kecil */
+@media (max-width: 900px) {
+    .result-card {
+        grid-template-columns: minmax(0, 1fr) 90px;
+        gap: 14px;
+    }
+
+    .result-snippet {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Tampilan smartphone */
+@media (max-width: 600px) {
+    .result-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .result-card .score {
+        text-align: left;
+    }
+
+    .result-snippet {
+        grid-column: auto;
+    }
+}
